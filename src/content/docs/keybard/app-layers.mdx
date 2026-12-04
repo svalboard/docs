@@ -179,11 +179,26 @@ When more than one rule that is on names the same app, the first one in the list
   - any desktop on X11 (Xorg)
   - sway and Hyprland on Wayland
   - KDE Plasma on Wayland, with [kdotool](https://github.com/jinliu/kdotool) installed and on your `PATH` before you start Keybard Overlay
-- GNOME on Wayland doesn't tell other apps which window is in front, so no rule applies there. If your login screen offers **GNOME on Xorg**, use that session.
+  - GNOME on Wayland, once you turn on App Layers for GNOME (see [GNOME on Wayland](#gnome-on-wayland))
 - **Websites**: in Firefox, Chrome, Chromium, Brave and Edge. Keybard Overlay reads the browser's address through AT-SPI, the desktop's accessibility service, as a screen reader does. No browser extension is needed.
   - While your keyboard has a website rule, Keybard Overlay turns the desktop's accessibility on. It turns it off again when no rule needs it and when it quits. It never starts a screen reader.
   - Restart a Chrome-based browser once after you add your first website rule. Firefox needs no restart. Keybard says **Restart Chrome-based browsers once for websites.** under a website rule.
-  - Without AT-SPI (the `at-spi2-core` package), and on GNOME on Wayland, a browser counts as its program. Keybard says **Websites need the AT-SPI accessibility service.** under a website rule.
+  - Without AT-SPI (the `at-spi2-core` package), and on GNOME on Wayland before you turn on App Layers for GNOME, a browser counts as its program. Keybard says **Websites need the AT-SPI accessibility service.** under a website rule.
+
+#### GNOME on Wayland
+
+GNOME on Wayland doesn't tell other apps which window is in front. Keybard Overlay adds a small GNOME extension that tells it. App Layers on GNOME is a test feature.
+
+Turn it on once, in either place:
+
+- In Keybard Overlay's menu, choose **Turn on App Layers for GNOME**. The menu is the **⋯** button on the overlay or its tray icon.
+- In Keybard, connected to Keybard Overlay, open **App Layers**. The panel says **App Layers on GNOME needs Keybard Overlay's GNOME extension.** Choose **Turn on**.
+
+Then log out and back in once. GNOME starts new extensions when you log in. Until then, Keybard says **Log out and back in once to start App Layers on GNOME.**
+
+The extension shares the app, title and process ID of the window in front, only with apps on your own desktop session. It reads no window contents and no keys, and stores nothing.
+
+If your login screen offers **GNOME on Xorg**, App Layers also works in that session without the extension.
 
 ## Limits
 
@@ -205,7 +220,7 @@ Keybard Overlay sends the keyboard only a short code made from the app's name, o
 - In the overlay's **⋯** menu or the tray icon, check that **Board** isn't set to **Disconnect**.
 - Check that the **App Layers** switch and the rule's own switch are on.
 - Check the name. On Windows it ends in `.exe`. Pick it from **Running…** to be sure.
-- On Linux, check that your desktop is one listed in [Linux](#linux).
+- On Linux, check that your desktop is one listed in [Linux](#linux). On GNOME on Wayland, check that you [turned on App Layers for GNOME](#gnome-on-wayland) and logged out and back in.
 
 ### The layers stay changed after I quit Keybard Overlay
 

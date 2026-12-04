@@ -204,7 +204,7 @@ Keybard reads the value back to check it. The board keeps this default after you
 
 ![Right-clicking a layer tab, choosing Make Default Layer, and the house icon moving after the change is applied.](../../../assets/keybard/make-default-layer.webp)
 
-This needs vLaunch2 firmware or later. On older firmware the menu shows **Make Default Layer (needs newer firmware)**. A **DF** key changes the default only until the board loses power.
+A **DF** key changes the default only until the board loses power.
 
 ### Reorder layers
 
@@ -216,7 +216,7 @@ This needs vLaunch2 firmware or later. On older firmware the menu shows **Make D
 
 <Clip anim="keybard/reorder-layers" alt="Dragging the Symbols layer tab from layer 1 to layer 5, reviewing the move, and choosing Move layer." />
 
-The mouse layer must stay last. Read any warning about tri-layer targets. On vLaunch2 or later, the default layer stays the default at its new number. On older firmware or offline, the review explains moves it blocks.
+The mouse layer must stay last. Read any warning about tri-layer targets. The default layer stays the default at its new number. Offline, the review explains moves it blocks.
 
 Dragging a tab moves a layer. Dragging a preview from **Layouts** replaces a layer instead.
 
@@ -520,7 +520,7 @@ Modifiers come in left and right versions. Some views also offer **MEH** (Contro
 
 #### One-shot settings
 
-Open **Settings → General → QMK Settings...** → **One Shot Keys** while connected. On vLaunch2 and later, an unused one-shot releases after **5000** ms, and tapping it **5** times locks it on. Tap a locked one-shot again to release it.
+Open **Settings → General → QMK Settings...** → **One Shot Keys** while connected. An unused one-shot releases after **5000** ms, and tapping it **5** times locks it on. Tap a locked one-shot again to release it.
 
 1. Set **Tapping this number of times holds the key until tapped once again** to the number you want, or **0** to turn off locking.
 2. Set **Time (in ms) before the one shot key is released**, or **0** to turn off the timeout. Set both to 0 for one-shots that never time out or lock.
@@ -557,6 +557,34 @@ A leader sequence is a **Leader** key followed by keys typed one after another. 
 5. Apply, deselect, and type Leader, A, B.
 
 <Clip anim="keybard/leader-sequence" alt="Setting an A-then-B sequence with Macro 0 as its output, enabling it, then placing the Leader key." />
+
+Leader types a sequence's output as soon as no longer sequence could follow. It doesn't wait for the timeout. It waits only when the keys so far could still become a longer sequence. **Leader Timeout** is 1000 ms by default.
+
+Tapping Leader twice can be a sequence of its own. Set the sequence's only key to **Leader**, from **Special Keys**.
+
+Leader keys can't be combo inputs. A combo can output Leader.
+
+#### Fallback character
+
+**Leaders** → **Fallback character**.
+
+Leader types the fallback character when no sequence matches, then the keys you typed after Leader. This lets Leader take the place of a key you use often. For example, put Leader where comma was and set comma as the fallback. Leader, Space then types a comma and a space, and your sequences still work.
+
+![The Leader Sequences panel: the Leader key shows a comma inside it. Below it, Leader Timeout 1000, Per-key timing on, and Fallback character set to comma, "Typed when no sequence matches".](../../../assets/keybard/leader-fallback-panel.webp)
+
+There is no fallback until you set one. To set it, connect your keyboard and open **Leaders**:
+
+1. Click the slot next to **Fallback character**. **Editing Leader Fallback** opens and says **Press a key or pick one**.
+2. Press the key on your keyboard, or pick it from **Standard Keys**. Shift works: Shift and comma give "&lt;". Esc cancels.
+3. In **Manual Updates**, apply your changes. Then deselect and test it in a scratch document.
+
+![Editing Leader Fallback: the fallback slot, "Press a key or pick one · Esc cancels", and the Standard Keys picker below it.](../../../assets/keybard/leader-fallback-editor.webp)
+
+The fallback is a letter, number or symbol, alone or with Shift. To remove it, hover over the slot and click its trash button.
+
+Leader keys show the fallback inside the key, on the layout and in the panel.
+
+![Part of the layout: the Leader key below K shows LEADER on its top band and a comma below it.](../../../assets/keybard/leader-fallback-key.webp)
 
 ### Alternate repeat
 
@@ -604,30 +632,30 @@ Open **Pointing Devices** in the left navigation. Connect the board first: the s
 
 **Layer Timeout** can be 200, 300, 400, 500 or 800 ms, or Infinite. The default is 500 ms.
 
-### Scroll keys: Drag Scroll and Vel Scroll
+### Scroll keys
 
-:::note[Available from x3]
-x3 is a prerelease. Both keys are in Keybard at [next.keybard.svalboard.com](https://next.keybard.svalboard.com). **Vel Scroll** also needs [firmware](https://github.com/svalboard/qmk/releases) x3 or later on both halves. Report firmware problems as [firmware issues](https://github.com/svalboard/qmk/issues), and problems in Keybard as [Keybard issues](https://github.com/svalboard/keybard/issues).
-:::
+The **Scroll** row in **Pointing Devices** has four keys. Use one with your trackball, touchpad or TrackPoint to scroll. Hover over a key to see its full name.
 
-The **Scroll** row in **Pointing Devices** has two keys. Hold one and use your trackball, touchpad or TrackPoint to scroll.
-
-| Key | While you hold it |
+| Key | What it does |
 | --- | --- |
-| **Drag Scroll** | Moving the pointer scrolls instead. Let go to point again. |
-| **Vel Scroll** (Velocity Scroll) | The pointer stays put. How far you move from where you started sets a scroll speed, and scrolling keeps going at that speed while you hold still. Move back toward the start to slow down. Let go to stop. |
+| **Scroll Toggle** | Moving the pointer scrolls instead, until you press the key again. |
+| **Scroll Hold** | Moving the pointer scrolls while you hold the key. Let go to point again. |
+| **Velocity Scroll** (**VEL SCROLL** on the key) | While you hold the key, the pointer stays put. How far you move from where you started sets a scroll speed, and scrolling keeps going at that speed while you hold still. Move back toward the start to slow down. Let go to stop. |
+| **Velocity Scroll Toggle** | Velocity Scroll that stays on until you press the key again. |
 
-![The Scroll row in the Pointing Devices picker, below Mouse Buttons, Modifiers, Sniper Keys and Boost: Drag Scroll and Vel Scroll.](../../../assets/keybard/scroll-row.webp)
+Below the row, **Saved on the keyboard** has **Left Scroll Toggle** and **Right Scroll Toggle**. Each switches one pointer between pointing and scrolling. Each press changes a setting saved on the keyboard, so keep them off the mouse layer: the keyboard ignores them there.
+
+![The Scroll row in Pointing Devices: Scroll Toggle, Scroll Hold, Vel Scroll and Vel Scroll Toggle. Below it, Saved on the keyboard: Left Scroll Toggle and Right Scroll Toggle.](../../../assets/keybard/scroll-row.webp)
 
 To put a scroll key on your layout:
 
 1. Select the position. A layer you can reach while pointing, such as the mouse layer, works well.
-2. Open **Pointing Devices** and click **Drag Scroll** or **Vel Scroll** in the **Scroll** row. Or drag the key onto the position.
+2. Open **Pointing Devices** and click **Scroll Hold** or **Velocity Scroll** in the **Scroll** row. Or drag the key onto the position.
 3. Apply the change in your update mode. Deselect, then hold the key and move the pointer.
 
 In a macro, tap dance or combo editor, click **Pointing Devices** in the left navigation to show the same keys in the picker.
 
-Neither key is on the default layout.
+**Scroll Hold** and **Velocity Scroll** aren't on the default layout.
 
 #### How Velocity Scroll feels
 
@@ -637,15 +665,9 @@ Neither key is on the default layout.
 - Mouse buttons keep working while you hold the key. Velocity Scroll never turns on Auto Mouse.
 - On a touchpad, the board stops sending touches to your computer while you hold the key, and follows one finger per pad from where it lands. Lift the finger to stop scrolling. When you let go of the key, the pads go back to your computer once every finger is up.
 
-Keybard offers **Vel Scroll** only when the board's firmware has it. **Drag Scroll** was named **Scroll Toggle Hold** before x3; it is the same key.
-
 ### Pointing devices on the layout
 
-:::note[Available from x3]
-x3 is a prerelease. Try it in Keybard at [next.keybard.svalboard.com](https://next.keybard.svalboard.com). Touch contacts and the Velocity Scroll drawing need [firmware](https://github.com/svalboard/qmk/releases) x3 or later.
-:::
-
-From x3, Keybard draws each half's pointing device on the layout, at its true size, and it moves as you use it. A trackball rolls as you roll yours. A touchpad shows your fingers. **SNIPER** and **BOOST** pills appear while either is on.
+Keybard draws each half's pointing device on the layout, at its true size, and it moves as you use it. A trackball rolls as you roll yours. A touchpad shows your fingers. **SNIPER** and **BOOST** pills appear while either is on.
 
 ![The QWERTY Example with a touchpad drawn under the left hand and a trackball under the right, each between its finger and thumb clusters.](../../../assets/keybard/pointing-layout.webp)
 
@@ -661,7 +683,7 @@ Your computer receives up to five fingers across both pads, the most a touchpad 
 
 #### Velocity Scroll on the layout
 
-While **Vel Scroll** is held, the device you are moving shows a **VEL SCROLL** pill and a live drawing:
+While **Velocity Scroll** is on, the device you are moving shows a **VEL SCROLL** pill and a live drawing:
 
 - the point where you started, with a small square for the dead zone
 - an arrow from there to your current offset, which grows with the scroll speed
@@ -669,7 +691,7 @@ While **Vel Scroll** is held, the device you are moving shows a **VEL SCROLL** p
 
 On a trackball the drawing sits over the ball. On a touchpad it is a magnified circle where your finger landed.
 
-![The right trackball with Vel Scroll held: crosshair ticks over the ball, an arrow from the center square down and to the right, and the VEL SCROLL pill.](../../../assets/keybard/velocity-scroll.webp)
+![The right trackball with Velocity Scroll held: crosshair ticks over the ball, an arrow from the center square down and to the right, and the VEL SCROLL pill.](../../../assets/keybard/velocity-scroll.webp)
 
 ### Set up pointing step by step
 
@@ -683,20 +705,19 @@ The mouse layer must stay the last layer.
 
 Don't copy a DPI number from one kind of sensor to another and expect the same speed.
 
-### Svalboard keys in Mouse Keys
+### Svalboard keys in Pointing Devices
 
 **Mouse Keys** has keyboard-driven mouse movement, wheel and button keys. These are separate from the sensor's DPI.
 
-It also has Svalboard's own keys, including:
+Svalboard's own pointing keys are in **Pointing Devices**, including:
 
 - **Left DPI +**, **Left DPI -**, **Right DPI +** and **Right DPI -**
-- **Scroll Left Toggle**, **Scroll Right Toggle**, **Scroll Toggle** and **Scroll Toggle Hold** (**Drag Scroll** from x3)
-- **Axis Scroll Lock**
+- the [scroll keys](/keybard/#scroll-keys)
 - **Fix Drift**: recalibrates a TrackPoint
 - **AutoMouse Toggle**: turns Auto Mouse on or off
-- **Mouse Key Timer**: steps through the same timeouts as **Layer Timeout**
+- **Mouse Key Timer** (**Layer Time** on the key): steps through the same timeouts as **Layer Timeout**
 
-The keys shown depend on the board's firmware.
+**Axis Lock**, at the top of **Pointing Devices**, keeps scrolling to one direction at a time. It has no effect on a Mac.
 
 {/* VERIFY: vLaunch2 doesn't report its pointing hardware to Keybard. Can the "Wrong pointing-device firmware" dialog below appear on vLaunch2? If not, cut this section until a stable release reports it. */}
 
@@ -760,7 +781,7 @@ Other sections:
 - **Grave Escape**: "Always send Escape" options for Alt, Control, GUI and Shift.
 - **Combo**: the time window for combos.
 - **One Shot Keys**: see [One-shot settings](/keybard/#one-shot-settings).
-- **Leader Key**: the leader timeout and per-key timing.
+- **Leader Key**: the leader timeout and per-key timing. The fallback character is in the **Leaders** panel.
 
 :::caution
 A setting on screen isn't proof the feature is in your firmware. Standard Svalboard QMK builds don't include Auto Shift, and some mouse-key settings have no effect.
@@ -828,13 +849,13 @@ Keybard Overlay is a portable ZIP for 64-bit Windows 10 and 11. It isn't signed,
 
 ### Install it on Linux
 
-:::note[Available from x3]
-Keybard Overlay for Linux is a test build, first in the x3 prerelease. Get it from [Keybard Overlay releases](https://github.com/svalboard/keybard/releases). Report what works and what doesn't as [Keybard issues](https://github.com/svalboard/keybard/issues), and attach the report from `--diagnose`.
+:::note[Test build]
+Keybard Overlay for Linux is a test build. Get it from [Keybard Overlay releases](https://github.com/svalboard/keybard/releases). Report what works and what doesn't as [Keybard issues](https://github.com/svalboard/keybard/issues), and attach the report from `--diagnose`.
 :::
 
 You need a 64-bit x86 PC with a desktop Linux from 2021 or later, such as Ubuntu 22.04, Debian 12, Fedora 35 or Linux Mint 21 (glibc 2.34 or later), on X11 or Wayland. Use Chrome, Edge or Chromium for Keybard. Keybard Overlay brings its own Python and Qt, so there is nothing else to install, and it runs without admin rights.
 
-1. From the [latest release](https://github.com/svalboard/keybard/releases) (x3 or later), download one of the two packages, which hold the same app: `KeybardOverlay-x86_64.AppImage`, or `KeybardOverlay-Linux-x86_64.tar.gz`. Download `60-svalboard.rules` and `install-udev-rule.sh` too. Checksums are in `SHA256SUMS-Linux.txt`.
+1. From the [latest release](https://github.com/svalboard/keybard/releases), download one of the two packages, which hold the same app: `KeybardOverlay-x86_64.AppImage`, or `KeybardOverlay-Linux-x86_64.tar.gz`. Download `60-svalboard.rules` and `install-udev-rule.sh` too. Checksums are in `SHA256SUMS-Linux.txt`.
 2. Let your user read the board. This is needed once, and is the only step that needs admin rights. In the download folder, run `sudo ./install-udev-rule.sh`, then unplug the board and plug it back in. It installs the same rule as [Linux: the udev rule](/firmware/#linux-the-udev-rule).
 3. Start Keybard Overlay.
    - AppImage: run `chmod +x KeybardOverlay-x86_64.AppImage`, then `./KeybardOverlay-x86_64.AppImage`. If it reports a FUSE problem, add `--appimage-extract-and-run`, or use the `.tar.gz`.
@@ -875,11 +896,7 @@ If you have more than one Svalboard, choose yours from **Board** in the overlay'
 
 ### Several Svalboards at once
 
-:::note[Available from x3]
-x3 is a prerelease. Get Keybard Overlay x3 or later for Windows or Linux from the [latest release](https://github.com/svalboard/keybard/releases).
-:::
-
-From x3, Keybard Overlay follows every Svalboard connected to your computer and shows the one you are using: the last with a held key, pointer movement or a finger on a pad. It switches boards only after the one on show has been idle for a second, so two boards used together don't flicker.
+Keybard Overlay follows every Svalboard connected to your computer and shows the one you are using: the last with a held key, pointer movement or a finger on a pad. It switches boards only after the one on show has been idle for a second, so two boards used together don't flicker.
 
 **Board**, in the overlay's **⋯** menu and the tray icon, sets what it follows:
 
@@ -906,7 +923,7 @@ Clicks anywhere else on the overlay, keys included, go through to the window und
 
 The overlay's **⋯** menu, above its corner, and the tray icon hold its settings:
 
-- **Board**: the Svalboard to follow, or **Disconnect**. From x3, **Follow the board in use** is the default; see [Several Svalboards at once](/keybard/#several-svalboards-at-once).
+- **Board**: the Svalboard to follow, or **Disconnect**. **Follow the board in use** is the default; see [Several Svalboards at once](/keybard/#several-svalboards-at-once).
 - **Style**: Dark, Subtle, Outline only, Light or High contrast.
 - **Outline shadow**: a contrasting shadow around legends and key outlines, readable on any background. On by default.
 - **Colors…**: key fill, outline and legend colors and opacity, outline width, outline shadow, and the layer-change and held-key colors. Changes show as you make them. **Reset to default look** undoes them.
@@ -916,7 +933,7 @@ The overlay's **⋯** menu, above its corner, and the tray icon hold its setting
 - **Capital letters**: shows letter keys in capitals.
 - **Adaptive contrast** (Windows): restyles each key for the background behind it.
 - **Place at bottom** and **Reload board layout**.
-- **Pointing devices** (from x3): **Show pointing devices** draws trackballs and touchpads in the overlay. **Show sniper and boost** shows those pills, even with the devices hidden. **Left trackball** and **Right trackball** choose the ball drawn for each trackball of the board on show.
+- **Pointing devices**: **Show pointing devices** draws trackballs and touchpads in the overlay. **Show sniper and boost** shows those pills, even with the devices hidden. **Left trackball** and **Right trackball** choose the ball drawn for each trackball of the board on show.
 
 Shifted legends follow your computer's Shift and Caps Lock.
 
@@ -932,7 +949,7 @@ Keybard Overlay was called Keybard Host before. Updating from Keybard Host keeps
 
 ### Other platforms
 
-- **Linux**: from x3, a test build. See [Install it on Linux](/keybard/#install-it-on-linux).
+- **Linux**: a test build. See [Install it on Linux](/keybard/#install-it-on-linux).
 - **macOS**: the ZIP includes `start-macos.sh` for macOS 13 or later with Python 3.10 or later. It hasn't been tested on a Mac yet.
 
 ## Troubleshooting

@@ -27,7 +27,7 @@ Already in Svalboard's Vial firmware, now edited in Keybard:
 New in Svalboard QMK:
 
 - **256 entries** each for tap dances, combos, key overrides, macros, alternate-repeat keys and leader sequences.
-- **Leader sequences**: a Leader key, then up to five keys, triggers an action.
+- **Leader sequences**: a Leader key, then up to five keys, triggers an action. Leader can also type a fallback character when no sequence matches. See [Leader sequences](/keybard/#leader-sequences).
 - **Layer colors and LED brightness set from Keybard** (see [Layer lights and brightness](/keybard/#layer-lights-and-brightness)).
 - **Board identity**: each board keeps its identity and can have a name.
 - **Sniper toggle**: slow movement without holding a key.
@@ -49,7 +49,7 @@ To move your board over, see [Moving from Vial](/firmware/#moving-from-vial).
 
 Download from the [Svalboard QMK releases](https://github.com/svalboard/qmk/releases).
 
-From x4.2, a release has these files, each for every pointing module:
+A release has these files, each for every pointing module:
 
 | File | What it is |
 | --- | --- |
@@ -57,19 +57,6 @@ From x4.2, a release has these files, each for every pointing module:
 | `svalboard_sval_left_x4.2.uf2` | The same for the left half. |
 | `svalboard_sval_x4.2.uf2` | The same firmware for either half. Keybard installs this one. |
 | `svalboard_blank_x4.2.uf2` | The firmware with no keys assigned, for testing keys, for either half. |
-
-x4.1 has only the files for either half (`svalboard_sval_x4.1.uf2` and `svalboard_blank_x4.1.uf2`).
-
-Releases before x4 have one file per half. Pick one file per half, by the module on that half. The names below are from vLaunch2; each release puts its own tag at the end.
-
-| Module on that half | Left | Right |
-| --- | --- | --- |
-| None | `svalboard_left_sval_vLaunch2.uf2` | `svalboard_right_sval_vLaunch2.uf2` |
-| None, blank keymap | `svalboard_left_blank_vLaunch2.uf2` | `svalboard_right_blank_vLaunch2.uf2` |
-| Trackball | `svalboard_trackball_pmw3389_left_sval_vLaunch2.uf2` | `svalboard_trackball_pmw3389_right_sval_vLaunch2.uf2` |
-| TrackPoint | `svalboard_trackpoint_left_sval_vLaunch2.uf2` | `svalboard_trackpoint_right_sval_vLaunch2.uf2` |
-| Touchpad | `svalboard_azoteq_left_sval_vLaunch2.uf2` | `svalboard_azoteq_right_sval_vLaunch2.uf2` |
-| Trackball, early 2024 units only (deprecated) | `svalboard_trackball_pmw3360_left_sval_vLaunch2.uf2` | `svalboard_trackball_pmw3360_right_sval_vLaunch2.uf2` |
 
 The `blank` files have no keys assigned. Builders use them to test keys without typing anything.
 
@@ -128,7 +115,7 @@ The firmware does **not** bring your Vial settings across. Flashing resets the b
 1. In Vial, save your layout as a `.vil`. Keep it unchanged.
 2. Write down anything you rely on that a `.vil` doesn't hold: DPI, scrolling, automouse and layer colors (see [What a .vil doesn't hold](/firmware/#what-a-vil-doesnt-hold)).
 3. Flash both halves with the latest Svalboard QMK firmware. See [Install firmware by hand](/firmware/update/).
-4. Open https://keybard.svalboard.com in Chrome or Edge (for x4.1, https://next.keybard.svalboard.com) and choose **Connect Keyboard**. If Keybard asks which half is which, choose **Left half** or **Right half**.
+4. Open https://keybard.svalboard.com in Chrome or Edge and choose **Connect Keyboard**. If Keybard asks which half is which, choose **Left half** or **Right half**.
 5. Choose **Import Layout** and pick your `.vil`. Read the review, then apply it. This restores your layout, macros, tap dances, combos, key overrides and QMK settings.
 6. Set DPI, scrolling, automouse and layer colors again in Keybard.
 7. Check every layer, your macros, your modifier swaps and your mod-tap feel (Chordal Hold replaces Achordion).
