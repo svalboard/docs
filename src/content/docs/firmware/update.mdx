@@ -7,14 +7,14 @@ import CadFigure from '../../../components/CadFigure.astro';
 
 {/* VERIFY before merge: the lights while installing the left and right files by hand (no relay) have not been checked on hardware yet. */}
 
-Firmware is updated manually by putting each hand in bootloader mode and copying the appropriate left or right firmware file to it. Once you're on x4.1 or higher, Keybard can also update directly for you over USB (see [Update your firmware from Keybard](/keybard/update-firmware/)).
+Keybard updates your firmware over USB (see [Update your firmware from Keybard](/keybard/update-firmware/)). Install by hand when your keyboard runs Vial or Svalboard firmware older than x4, or when a half won't start. You put each half in bootloader mode and copy its left or right firmware file to it.
 
 ## Before you start
 
 1. **Save your layout.**
-   - Open [next.keybard.svalboard.com](https://next.keybard.svalboard.com) in Chrome or Edge and choose **Connect Keyboard**. If Keybard shows your layout, choose **Export Layout** and keep the `.svil` file.
+   - Open [keybard.svalboard.com](https://keybard.svalboard.com) in Chrome or Edge and choose **Connect Keyboard**. If Keybard shows your layout, choose **Export Layout** and keep the `.svil` file.
    - If Keybard shows **Update your Svalboard's firmware** and says the board runs Vial, open Vial instead and choose **File → Save current layout**. Write down your DPI, scrolling, automouse and layer colors too: a `.vil` doesn't hold them (see [What a .vil doesn't hold](/firmware/#what-a-vil-doesnt-hold)).
-2. **Download two files** from the newest [Svalboard QMK release](https://github.com/svalboard/qmk/releases): `svalboard_sval_right_<release>.uf2` for the right half and `svalboard_sval_left_<release>.uf2` for the left half, for example `svalboard_sval_right_x4.2.uf2`. They work with every pointing module.
+2. **Download two files** from the newest [Svalboard QMK release](https://github.com/svalboard/qmk/releases): `svalboard_sval_right_<release>.uf2` for the right half and `svalboard_sval_left_<release>.uf2` for the left half. They work with every pointing module.
 
 You must install the Left and Right firmware on the correct halves.
 

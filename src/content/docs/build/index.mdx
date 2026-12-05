@@ -619,7 +619,7 @@ Test each cluster before final assembly. A bad PCBA is much easier to swap now.
 Use the **blank** firmware for this test. No key does anything, so the Matrix Tester shows exactly which switches register.
 
 1. Connect the cluster FFCs to the MCU: unlatch, insert contacts down, latch.
-2. Download the blank file from the [releases](https://github.com/svalboard/qmk/releases): from x4.1, `svalboard_blank_<release>.uf2` for either side; before x4, `svalboard_left_blank_<release>.uf2` or `svalboard_right_blank_<release>.uf2`. Every file is listed in [Firmware files](/firmware/#firmware-files).
+2. Download the blank file from the [releases](https://github.com/svalboard/qmk/releases): `svalboard_blank_<release>.uf2`, for either side. Every file is listed in [Firmware files](/firmware/#firmware-files).
 3. Flash it to the MCU. For how, see [Step 15](/build/#step-15-flash-firmware-and-connect) and [Flashing firmware](/firmware/#flashing-firmware).
 4. Open [Keybard](/keybard/) (https://keybard.svalboard.com), choose **Connect Keyboard**, then **Matrix Tester**.
 5. Press every key on the cluster. Check that each one lights up in the Matrix Tester.
@@ -967,7 +967,7 @@ Your MCUs ship with **no firmware**, and they aren't set to left or right. Flash
 Svalboard runs **Svalboard QMK**, configured with **Keybard**.
 
 1. Go to the latest release: https://github.com/svalboard/qmk/releases
-2. Download the `sval` `.uf2` firmware. From x4.1, it is one file, `svalboard_sval_<release>.uf2`, for both halves and every pointing device. For older releases, download one file for each half, picked by side and by the pointing device on that half (none, trackball, TrackPoint or touchpad). The full list of files is in [Firmware files](/firmware/#firmware-files).
+2. Download the `sval` `.uf2` firmware: `svalboard_sval_<release>.uf2`, one file for both halves and every pointing device. The full list of files is in [Firmware files](/firmware/#firmware-files).
 
 - Use the newest release, and the same release on both halves.
 - The `blank` files have no keys assigned. Use them only for the cluster test in [Step 7](/build/#test-the-clusters-recommended).
@@ -980,10 +980,10 @@ Do this once for each half.
 1. Connect the half straight to your computer with a USB-C cable in the port marked **U** (see [Connect the cables](/start/connect-cables/#installing-firmware)).
 2. Press the **reset** button on the bottom of the half twice within 0.6 seconds.
 3. A drive named **RPI-RP2** appears.
-4. Copy that half's `.uf2` file onto the drive. From x4.1, it is the same file on both halves.
+4. Copy the `.uf2` file onto the drive. It is the same file on both halves.
 5. The half restarts by itself and the drive disappears. That half is done.
 
-With x4.1, when you first connect Keybard, it may ask which half is which. Choose **Left half** or **Right half**.
+When you first connect Keybard, it may ask which half is which. Choose **Left half** or **Right half**.
 
 Flashing resets the layout to the default. Later, export a `.svil` from Keybard before you flash, and import it afterward. More detail: [Flashing firmware](/firmware/#flashing-firmware).
 

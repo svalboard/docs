@@ -5,10 +5,6 @@ description: Choose how your Svalboard touchpads work, watch each touch live, an
 
 Your touchpads work as a Windows or Linux touchpad out of the box, and use their own built-in gestures on a Mac. Keybard shows every touch live, so you can see why a touch clicked or didn't and set the pads to suit your hands.
 
-:::note[Which release you need]
-The **Touchpad tuning** dialog, dead zone, tap time, hold time, scroll start and the tap switches are in v4.3.4. Every finger in the live view, the two-finger guides, palm rejection and **Touchpad mode** need firmware and Keybard v4.3.5 or later. Use the two from the same release.
-:::
-
 ## Open the Touchpad tuning dialog
 
 Connect your board, then open the dialog either way:

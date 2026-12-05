@@ -10,7 +10,7 @@ Svalboard boards run one of two firmwares. Svalboard QMK, configured with Keybar
 | | Svalboard QMK (current) | Svalboard's Vial firmware |
 | --- | --- | --- |
 | Firmware | `svalboard/qmk`, latest release | `svalboard/vial-qmk` release v2025-11-01 |
-| File names | `svalboard_sval_<release>.uf2` for both halves (x4.1 on), `..._sval_<release>.uf2` per half before | `..._vial_v2025-11-01.uf2` |
+| File names | `svalboard_sval_<release>.uf2` for both halves | `..._vial_v2025-11-01.uf2` |
 | Configure with | Keybard: https://keybard.svalboard.com | Vial (https://vial.rocks or the desktop app), or the Keybard for Vial boards |
 | Layout backup file | `.svil` | `.vil` |
 

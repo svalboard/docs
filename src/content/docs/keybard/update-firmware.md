@@ -5,13 +5,13 @@ description: Install Svalboard firmware updates from Keybard. After one install 
 
 Keybard installs Svalboard firmware for you. Choose **Update**, confirm on the keyboard, and Keybard updates both halves through the cable to your computer. It saves your layout first and puts it back afterward.
 
-Updates from Keybard start with x4. From x4, each release is one firmware file for both halves, for example `svalboard_sval_x4.1.uf2`. To install by hand from any older firmware, see [Install firmware by hand](/firmware/update/).
+Each release is one firmware file for both halves, `svalboard_sval_<release>.uf2`. To install by hand, see [Install firmware by hand](/firmware/update/).
 
 ## Find the Firmware card
 
 Open **Settings** in the left navigation, then **Firmware and backups**. A dot on **Settings** means a newer release is ready, and the **Firmware** chip carries the same dot.
 
-The card shows the release on each half, and **plugged in** next to the half your USB cable goes to. When a newer release is ready, the card reads, for example, **x4.1 is available**, with **What's new in x4.1** to open its release notes and one button: **Update to x4.1**.
+The card shows the release on each half, and **plugged in** next to the half your USB cable goes to. When a newer release is ready, the card reads, for example, **x4.6.10 is available**, with **What's new in x4.6.10** to open its release notes and one button: **Update to x4.6.10**.
 
 When both halves run the newest release, the card reads **Your keyboard has the newest firmware**. When the halves run different releases, it reads **The halves run different firmware** and offers **Finish update**.
 
@@ -27,11 +27,11 @@ Everything else is under **Other versions and files**:
 
 If the card says **Your keyboard runs newer firmware than this Keybard knows**, choose **Reload Keybard** to load the latest Keybard.
 
-## Your first update is an install by hand
+## Coming from Vial or firmware before x4
 
-Updates from Keybard need firmware with the updater built in. A keyboard on older firmware gets it with one install by hand, on both halves. After that, every update comes from Keybard. See [Install firmware by hand](/firmware/update/).
+Keyboards running Vial, or Svalboard firmware older than x4, don't have the updater yet. Install the current release by hand once, on both halves. After that, every update comes from Keybard. See [Install firmware by hand](/firmware/update/).
 
-Choose **Update to x4.1** on the Firmware card. Keybard opens **Install x4.1 by hand**:
+Choose **Update to x4.6.10** on the Firmware card. Keybard opens **Install x4.6.10 by hand**:
 
 1. **Your layout**: Keybard saves it to Downloads first and names the file. Choose what happens afterward: **Restore my layout** or **Start from the default layout**.
 2. **Firmware file**: download the file. One file is for both halves.
@@ -47,9 +47,9 @@ Choose **Update to x4.1** on the Firmware card. Keybard opens **Install x4.1 by 
 
 On **Connect keyboard**, Keybard reads the firmware on both halves:
 
-- **Both halves run x4.1**: Keybard restores your layout, as you chose, and shows **x4.1 is installed**. From then on, updates install from Keybard.
-- **One half still runs its old firmware**: Keybard names that half, for example **The left half still runs x3.1.3**, and shows the steps for that half. Install the file on it, then choose **Connect again**.
-- **A half didn't answer**: a half on older firmware doesn't answer over the split cable. Keybard names it and shows its steps. Install the file on it, then choose **Connect again**.
+- **Both halves run x4.6.10**: Keybard restores your layout, as you chose, and shows **x4.6.10 is installed**. From then on, updates install from Keybard.
+- **One half still runs its old firmware**: Keybard names that half and shows the steps for that half. Install the file on it, then choose **Connect again**.
+- **A half didn't answer**: Keybard names it and shows its steps. Install the file on it, then choose **Connect again**.
 - **Neither half changed**: the steps stay, with a line saying what Keybard found.
 - **Keybard asks which half is which**: answer **Set which half is which**, then Keybard restores your layout. See [Which half is which](#which-half-is-which).
 
@@ -65,7 +65,7 @@ A keyboard on Vial doesn't connect to Keybard. Follow [Install firmware by hand]
 
 Keep the USB cable plugged into one half and the split cable connected. Keybard updates the other half through the split cable, then the half with USB.
 
-1. Choose **Update to x4.1**. Keybard reads both halves, saves your layout to Downloads and to **Backups**, and opens **Update to x4.1**: "Keybard updates both halves through the cable to your computer. It takes about 2 minutes."
+1. Choose **Update to x4.6.10**. Keybard reads both halves, saves your layout to Downloads and to **Backups**, and opens **Update to x4.6.10**: "Keybard updates both halves through the cable to your computer. It takes about 2 minutes."
 2. Under **Your layout**, choose what happens afterward:
    - **Restore my layout**: Keybard restores your saved layout. This is the default.
    - **Start from the default layout**: the firmware's own default layout.
@@ -73,7 +73,7 @@ Keep the USB cable plugged into one half and the split cable connected. Keybard 
 3. Choose **Update**.
 4. When Keybard shows **Confirm on your keyboard**, press the two keys it shows. See [Confirm on your keyboard](#confirm-on-your-keyboard).
 5. Keybard shows **Updating your keyboard**, with one progress bar and what it is doing now, for example **Installing on the left half**. Keep the keyboard plugged in, keep the split cable connected, and keep Keybard open.
-6. When it finishes, Keybard shows **x4.1 is installed** and **Your layout is back on the keyboard**. Choose **Done**.
+6. When it finishes, Keybard shows **x4.6.10 is installed** and **Your layout is back on the keyboard**. Choose **Done**.
 
 <!-- SCREENSHOT: Update to x4: one sentence, the layout choice, Update. Source: Svalboard/review/x4-keybard/03-update-start.png -->
 
@@ -89,9 +89,7 @@ Open **Other versions and files**, choose **Update one half only…**, then **Le
 
 ### Install a firmware file
 
-Open **Other versions and files** and choose **Install a firmware file…**. Pick the release's `.uf2` file, for example `svalboard_sval_x4.1.uf2` from the release on [GitHub](https://github.com/svalboard/qmk/releases). The one file installs both halves.
-
-Files from releases before x4 have one file per half. Keybard doesn't install those. It says so, and how to install the file by hand: plug in the half it's for, press its **RESET** button twice, and drag the file onto the **RPI-RP2** drive.
+Open **Other versions and files** and choose **Install a firmware file…**. Pick the release's `.uf2` file, for example `svalboard_sval_x4.6.10.uf2` from the release on [GitHub](https://github.com/svalboard/qmk/releases). The one file installs both halves.
 
 Keybard Paranoid installs from a firmware file you choose.
 
@@ -113,7 +111,7 @@ A closed tab doesn't pick the update back up. Open Keybard and connect again:
 
 ## Which half is which
 
-From x4, both halves run the same firmware. Each half knows its side: from its thumb PCBA when that is wired for one side, or from the side it saved. It keeps its side through every update. After an install from older firmware, Keybard may ask which half is which: a normal step, answered once.
+Both halves run the same firmware. Each half knows its side: from its thumb PCBA when that is wired for one side, or from the side it saved. It keeps its side through every update.
 
 If a half doesn't know its side, or both halves claim the same side, neither half types. Keybard shows **Set which half is which** on the Firmware card, in the editor, and before an update, and asks **Which half is plugged into your computer?** Choose **Left half** or **Right half**. When Keybard can tell, the likely answer is the main button. Your answer sets the sides, and each half restarts.
 
@@ -122,7 +120,7 @@ If a half doesn't know its side, or both halves claim the same side, neither hal
 After an update, Keybard reads both sides again:
 
 - **The sides are as before**: nothing to do.
-- **The firmware picked the sides**, for example on the first update from the per-half firmware: Keybard shows **Check which half is which** once, with each half's side. Choose **That's right**, or **Swap** to swap them.
+- **The firmware picked the sides**: Keybard shows **Check which half is which** once, with each half's side. Choose **That's right**, or **Swap** to swap them.
 - **A half came back without a side**: Keybard asks, for example, **Keep the plugged-in half as the right half?** Choose **Yes, the right half** or **No, it's the left half**.
 
 <!-- SCREENSHOT: Check which half is which after an update, with That's right and Swap. Source: Svalboard/review/x4-keybard/19-sides-after-update-confirm.png -->
@@ -202,7 +200,7 @@ A **warning** is a choice for you to make, and the button reads **Update anyway*
 
 - **This file has no trackball driver.** Pointing stops working on that half.
 - **The left half isn't answering.** Check the split cable, or update the right half on its own: the button reads **Update the right half**.
-- **v3 is older than x4.1.** Settings added since v3 won't come back.
+- **x4.6.9 is older than x4.6.10.** Settings added since x4.6.9 won't come back.
 - **Keybard can't check where this file came from.** Install it only if you trust where you got it.
 - **This Keybard may not be able to edit this firmware.** You can still install it. Reload Keybard afterward to get a newer one.
 - **This file has an older updater.** Afterward, Keybard can't update this keyboard, and later firmware installs by hand.
