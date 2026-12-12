@@ -29,7 +29,7 @@ Touch a pad and the dialog draws it as it happens:
 
 What else the view shows depends on the touchpad mode the pads are in.
 
-![The Touchpad tuning dialog with built-in gestures: Dead zone 1.2 mm, Tap time 150 ms, Hold time 300 ms, Scroll start 1.05 mm and Palm rejection Off across the top. The left pad has two numbered fingers joined by a line, with the scroll-start ring in its close-up. The right pad has one finger, with the dead zone and the tap and hold timer ring. Each pad's touch list is below.](../../../assets/keybard/touchpad-tuning-gestures.webp)
+![The Touchpad tuning dialog with built-in gestures: Dead Zone 1.2 mm, Tap Time 150 ms, Hold Time 300 ms, Scroll Start 1.05 mm and Palm Rejection Off across the top. The left pad has two numbered fingers joined by a line, with the scroll-start ring in its close-up. The right pad has one finger, with the dead zone and the tap and hold timer ring. Each pad's touch list is below.](../../../assets/keybard/touchpad-tuning-gestures.webp)
 
 ### One finger
 
@@ -70,7 +70,7 @@ Automatic is what we ship and recommend. Choose **Built-in gestures** if you wan
 
 On Windows and Linux, your computer's touchpad features won't apply. That means three- and four-finger swipes, pinch to zoom, and the system's tap, scroll and palm settings. Your computer still lists the touchpad.
 
-Taps, two-finger scroll, right click and press and hold to drag come from the pads themselves. Set them with the dead zone, tap time, hold time and scroll start in this dialog, and the switches in **Pointing Devices**.
+Taps, two-finger scroll, right click and press and hold to drag come from the pads themselves. Set them with **Dead Zone**, **Tap Time**, **Hold Time** and **Scroll Start** in this dialog, and the switches in **Pointing Devices**.
 
 Macs and BIOS screens work the same either way.
 
@@ -85,14 +85,14 @@ Keybard shows only the settings that do something in the mode the pads are in ri
 | | Touchpad mode (Windows and Linux, with Automatic) | Built-in gestures |
 | --- | --- | --- |
 | **Touchpad mode** | Yes | Yes |
-| **Palm rejection** | Yes | Yes |
+| **Palm Rejection** | Yes | Yes |
 | Live view | Fingers and palms only | Fingers, palms and every guide |
-| **Dead zone**, **Tap time**, **Hold time**, **Scroll start** | No | Yes |
+| **Dead Zone**, **Tap Time**, **Hold Time**, **Scroll Start** | No | Yes |
 | **Pointing Devices**: **Tap to Click**, **Two-Finger Tap to Right Click**, **Press and Hold to Drag**, **Hold Time (ms)** | No | Yes |
 
 In touchpad mode, your computer decides taps and scrolling, so the dialog points you to the system touchpad settings. On Windows that is **Settings > Bluetooth & devices > Touchpad**. The touch list then names each touch by its fingers and length, for example **Two fingers, 452 ms**, or marks it as a palm.
 
-![The Touchpad tuning dialog in touchpad mode: Automatic selected, a line pointing to Settings > Bluetooth & devices > Touchpad, Palm rejection, and both pads showing fingers only, labeled "Touchpad mode: contacts only".](../../../assets/keybard/touchpad-tuning-touchpad-mode.webp)
+![The Touchpad tuning dialog in touchpad mode: Automatic selected, a line pointing to Settings > Bluetooth & devices > Touchpad, Palm Rejection, and both pads showing fingers only, labeled "Touchpad mode: contacts only".](../../../assets/keybard/touchpad-tuning-touchpad-mode.webp)
 
 With **Automatic** on a Mac, the pads use built-in gestures, so every setting shows.
 
@@ -121,11 +121,11 @@ Palm rejection ignores a contact larger than a fingertip, such as the heel of yo
 - **In touchpad mode**, your computer is told the palm isn't a finger and ignores it. Other fingers on the pad keep working.
 - **With built-in gestures**, while a palm is on a pad, that pad stops moving the pointer, stops scrolling and doesn't click, until every finger on it lifts. A drag you started before the palm landed keeps going.
 
-**Palm rejection** is **Off**, or a contact size from 4 to 40 of the pad's channels. A lower number treats smaller contacts as palms.
+**Palm Rejection** is **Off**, or a contact size from 4 to 40 of the pad's channels. A lower number treats smaller contacts as palms.
 
 To tune it:
 
-1. Open the dialog and set **Palm rejection** to a value, for example 10.
+1. Open the dialog and set **Palm Rejection** to a value, for example 10.
 2. Rest your palm on a pad as you do while typing. It should be drawn with a dashed outline labeled **palm**, and listed as a palm when you lift.
 3. Touch the pad the ways you normally point: a fingertip, and a flatter finger. None of these should be marked as a palm.
 4. If a finger is marked as a palm, choose a higher number. If your palm isn't marked, choose a lower one.
@@ -137,19 +137,19 @@ Each change applies at once, so you can keep your hand on the pad while you adju
 | Setting | Default | Range | Mode |
 | --- | --- | --- | --- |
 | **Touchpad mode** | **Automatic** | **Automatic** or **Built-in gestures** | Both |
-| **Dead zone** | 1.2 mm | 0.2 to 4 mm | Built-in gestures |
-| **Tap time** | 150 ms | 50 to 1000 ms | Built-in gestures |
-| **Hold time** | 300 ms | 20 to 1500 ms | Built-in gestures |
-| **Scroll start** | 1.05 mm | 0.3 to 10 mm | Built-in gestures |
-| **Palm rejection** | **Off** | 4 to 40 channels | Both |
+| **Dead Zone** | 1.2 mm | 0.2 to 4 mm | Built-in gestures |
+| **Tap Time** | 150 ms | 50 to 1000 ms | Built-in gestures |
+| **Hold Time** | 300 ms | 20 to 1500 ms | Built-in gestures |
+| **Scroll Start** | 1.05 mm | 0.3 to 10 mm | Built-in gestures |
+| **Palm Rejection** | **Off** | 4 to 40 channels | Both |
 | **Tap to Click** | On | On or off | Built-in gestures |
 | **Two-Finger Tap to Right Click** | On | On or off | Built-in gestures |
 | **Press and Hold to Drag** | On | On or off | Built-in gestures |
 
-- **Dead zone**: how far a finger can move before a tap or a hold is canceled.
-- **Tap time**: a tap must lift within this.
-- **Hold time**: press and hold starts after the tap time plus the hold time, 450 ms at the defaults. It is grayed out while **Press and Hold to Drag** is off.
-- **Scroll start**: how far two fingers move, on average, before they scroll.
+- **Dead Zone**: how far a finger can move before a tap or a hold is canceled.
+- **Tap Time**: a tap must lift within this.
+- **Hold Time**: press and hold starts after the tap time plus the hold time, 450 ms at the defaults. It is grayed out while **Press and Hold to Drag** is off.
+- **Scroll Start**: how far two fingers move, on average, before they scroll.
 
 The switches and **Hold Time (ms)** are in the **Touchpad** section of **Pointing Devices**, with **Touchpad Mode** above them.
 
