@@ -1,13 +1,12 @@
 name: Facts
 # Regenerates src/data/facts.json (release tags, dates, USB IDs, file names)
-# from svalboard/qmk and svalboard/keybard, and opens a PR when it changed.
+# from svalboard/qmk and svalboard/keybard, and pushes automation/facts when it changed.
 on:
   schedule:
     - cron: '17 6 * * 1' # Mondays 06:17 UTC
   workflow_dispatch:
 permissions:
   contents: write
-  pull-requests: write
 concurrency:
   group: facts
   cancel-in-progress: false
@@ -22,17 +21,19 @@ jobs:
       - run: npm run facts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: peter-evans/create-pull-request@v8.1.1
-        with:
-          branch: automation/facts
-          delete-branch: true
-          add-paths: src/data/facts.json
-          commit-message: 'Update release facts'
-          title: 'Update release facts'
-          body: |
-            `npm run facts` found new release data in svalboard/qmk or svalboard/keybard.
-
-            Before merging:
-            - Check the preview of /reference/usb-ids/ and /reference/releases/.
-            - If a release changed how people update or which file they flash, update those guide pages in this PR too.
-          labels: facts
+      # The org doesn't let Actions open pull requests, so this only pushes
+      # the automation/facts branch; a person opens the PR from it.
+      - name: Push automation/facts when the facts changed
+        run: |
+          if git diff --quiet -- src/data/facts.json; then
+            echo "No new release facts." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B automation/facts
+          git add src/data/facts.json
+          git commit -m "Update release facts"
+          git push --force origin automation/facts
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...automation/facts?expand=1"
+          echo "New release facts on automation/facts. Open the PR: $url" >> "$GITHUB_STEP_SUMMARY"
