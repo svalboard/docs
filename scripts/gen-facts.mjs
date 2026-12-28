@@ -49,7 +49,13 @@ const day = (iso) => iso.slice(0, 10);
 // svalboard_trackball_pmw3389_left_sval_vLaunch2.uf2
 //   -> { keyboard: 'svalboard/trackball/pmw3389/left', keymap: 'sval', ext: 'uf2' }
 // .svup files (updates from Keybard) are named the same way.
+// One-image firmware (v4.3 and later) names the keymap, then an optional
+// half: svalboard_sval_v4.3.5.uf2, svalboard_sval_left_v4.3.5.uf2
+//   -> { keyboard: 'svalboard', keymap: 'sval', ext: 'uf2' }
+const KEYMAPS = ['sval', 'blank'];
 function parseAsset(name, tag) {
+	const one = name.match(new RegExp(`^svalboard_(${KEYMAPS.join('|')})(?:_(?:left|right))?_${tag.replace(/[.]/g, '\\.')}\\.(uf2|svup)$`, 'i'));
+	if (one) return { keyboard: 'svalboard', keymap: one[1].toLowerCase(), ext: one[2].toLowerCase() };
 	const m = name.match(new RegExp(`^(svalboard(?:_[a-z0-9]+)*)_([a-z0-9]+)_${tag.replace(/[.]/g, '\\.')}\\.(uf2|svup)$`, 'i'));
 	return m ? { keyboard: m[1].replace(/_/g, '/'), keymap: m[2], ext: m[3].toLowerCase() } : null;
 }
@@ -79,8 +85,8 @@ async function firmware(rel) {
 		if (!t) continue;
 		const cur = targets.get(t.keyboard) ?? { keyboard: t.keyboard, keymaps: [], svup: [] };
 		// keymaps: every build (sval, blank) with a .uf2; svup: the builds that also have a .svup.
-		if (t.ext === 'uf2') cur.keymaps.push(t.keymap);
-		else cur.svup.push(t.keymap);
+		const list = t.ext === 'uf2' ? cur.keymaps : cur.svup;
+		if (!list.includes(t.keymap)) list.push(t.keymap);
 		targets.set(t.keyboard, cur);
 	}
 	if (!targets.size) throw new Error(`${rel.tag_name}: no .uf2 firmware assets`);
@@ -91,13 +97,17 @@ async function firmware(rel) {
 		const { vid, pid } = await usbIds(rel.tag_name, t.keyboard);
 		vids.add(vid);
 		const parts = t.keyboard.split('/');
+		// One image for both halves: plain `svalboard`, no half in the name.
+		const both = parts.length === 1;
 		const half = parts.at(-1);
-		if (half !== 'left' && half !== 'right') throw new Error(`${t.keyboard}: unknown half`);
-		const key = parts.length === 2 ? 'base' : parts.at(-2);
+		if (!both && half !== 'left' && half !== 'right') throw new Error(`${t.keyboard}: unknown half`);
+		const key = both || parts.length === 2 ? 'base' : parts.at(-2);
 		const info = MODULES[key];
 		if (!info) throw new Error(`${t.keyboard}: unknown module "${key}"; add it to MODULES`);
 		const row = modules.get(key) ?? { module: key, label: info.label, deprecated: !!info.deprecated, left: null, right: null };
-		row[half] = { keyboard: t.keyboard, pid, keymaps: t.keymaps.sort(), svup: t.svup.sort() };
+		const entry = { keyboard: t.keyboard, pid, keymaps: t.keymaps.sort(), svup: t.svup.sort() };
+		if (both) row.left = row.right = entry;
+		else row[half] = entry;
 		modules.set(key, row);
 	}
 	if (vids.size !== 1) throw new Error(`${rel.tag_name}: more than one vendor ID: ${[...vids]}`);
